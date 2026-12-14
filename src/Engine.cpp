@@ -205,11 +205,11 @@ void Engine::pollEvent() {
 	}
 }
 
-void Engine::update(float deltaSeconds) {
+void Engine::update(float deltaTime) {
 	this->pollEvent();
 	if(this->currentScreen == 5) {
 		this->player->update(
-			deltaSeconds, 
+			deltaTime, 
 			sf::Vector2u(logicalWidth, logicalHeight)
 		);
 	}
@@ -245,8 +245,8 @@ void Engine::drawFillingDemo() {
 	floodRegion.setOutlineThickness(5.f);
 	this->window->draw(floodRegion);
 
-	sf::RectangleShape borderRegion(sf::Vector2f(180.f, 165.f));
-	borderRegion.setPosition(470.f, 205.f);
+	sf::RectangleShape borderRegion(sf::Vector2f(180.f, 164.f));
+	borderRegion.setPosition(470.f, 190.f);
 	borderRegion.setFillColor(sf::Color(45, 75, 120));
 	borderRegion.setOutlineColor(borderColor);
 	borderRegion.setOutlineThickness(6.f);
@@ -255,7 +255,7 @@ void Engine::drawFillingDemo() {
 	PrimitiveRenderer2 renderer(this->window);
 	Point2D floodSeed(172.f, 272.f);
 	renderer.floodFill(floodSeed, floodTarget, sf::Color(35, 190, 150));
-	Point2D borderSeed(560.f, 287.f);
+	Point2D borderSeed(560.f, 272.f);
 	renderer.borderFill(borderSeed, borderColor, sf::Color(170, 90, 220));
 
 	const sf::IntRect viewport = this->window->getViewport(this->window->getView());

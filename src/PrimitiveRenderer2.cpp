@@ -99,7 +99,9 @@ static bool hasSelfIntersection(const std::vector<Point2D>& points) {
 		const std::size_t firstNext = (first + 1) % count;
 		for(std::size_t second = first + 1; second < count; ++second) {
 			const std::size_t secondNext = (second + 1) % count;
-			if(first == second || firstNext == second || secondNext == first) {
+			if(first == second || 
+               firstNext == second || 
+               secondNext == first) {
 				continue;
 			}
 			if(segmentsIntersect(
@@ -186,7 +188,10 @@ void PrimitiveRenderer2::drawPolygonParityFill(const std::vector<Point2D>& point
             const Point2D& second = points[(i + 1) % points.size()];
             const double firstY = first.getY();
             const double secondY = second.getY();
-            if((firstY <= scanY && secondY > scanY) || (secondY <= scanY && firstY > scanY)) {
+            if(
+                (firstY <= scanY && secondY > scanY) || 
+                (secondY <= scanY && firstY > scanY)
+            ) {
                 const double intersectionX = first.getX()
                     + (scanY - firstY) * (second.getX() - first.getX()) / (secondY - firstY);
                 intersections.push_back(intersectionX);
@@ -270,7 +275,8 @@ void PrimitiveRenderer2::floodFill(Point2D& seed, const sf::Color targetColor,
 void PrimitiveRenderer2::floodFillRecursive(sf::Image& image, 
                                             const sf::Vector2u& pixel, 
                                             const sf::Color& targetColor, 
-                                            const sf::Color& fillColor) {
+                                            const sf::Color& fillColor
+                                           ) {
     const sf::Vector2u size = image.getSize();
     if(pixel.x >= size.x || pixel.y >= size.y || 
         targetColor == fillColor || 
@@ -290,8 +296,8 @@ void PrimitiveRenderer2::floodFillRecursive(sf::Image& image,
             sf::Vector2u(current.x, current.y == 0 ? size.y : current.y - 1)
         };
         for(const sf::Vector2u& neighbor : neighbors) {
-            if(neighbor.x < size.x && neighbor.y < size.y
-                && image.getPixel(neighbor.x, neighbor.y) == targetColor) {
+            if(neighbor.x < size.x && neighbor.y < size.y && 
+               image.getPixel(neighbor.x, neighbor.y) == targetColor) {
                 image.setPixel(neighbor.x, neighbor.y, fillColor);
                 pending.push_back(neighbor);
             }
