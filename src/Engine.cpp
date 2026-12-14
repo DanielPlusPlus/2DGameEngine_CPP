@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -104,7 +105,27 @@ void Engine::initBitmapDemo() {
 	}
 
 	const auto timestamp = std::chrono::steady_clock::now().time_since_epoch().count();
-	const std::string temporaryFile = "2d_engine_demo_" + std::to_string(timestamp) + ".png";
+	const char* temporaryDirectory = std::getenv("TEMP");
+#ifdef _WIN32
+	if(temporaryDirectory == nullptr) {
+		temporaryDirectory = std::getenv("TMP");
+	}
+	const char pathSeparator = '\\';
+#else
+	if(temporaryDirectory == nullptr) {
+		temporaryDirectory = std::getenv("TMPDIR");
+	}
+	const char pathSeparator = '/';
+#endif
+	if(temporaryDirectory == nullptr || temporaryDirectory[0] == '\0') {
+		throw std::runtime_error("Unable to locate the temporary directory");
+	}
+
+	std::string temporaryFile = temporaryDirectory;
+	if(temporaryFile.back() != '/' && temporaryFile.back() != '\\') {
+		temporaryFile += pathSeparator;
+	}
+	temporaryFile += "2d_engine_demo_" + std::to_string(timestamp) + ".png";
 	const bool saved = this->bitmapOriginal->saveBitmapToFile(temporaryFile);
 	this->bitmapLoaded = new BitmapHandler(1, 1);
 	const bool loaded = saved && this->bitmapLoaded->loadBitmapFromFile(temporaryFile);
